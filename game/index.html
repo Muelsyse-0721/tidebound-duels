@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Duels — a card game of three courts</title>
+<meta name="description" content="Tidebound Duels: an original lane-battling card game. Command the Ember, Tide and Thorn courts against the Drowned Queen.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ======================= TITLE ======================= -->
+  <section id="title-screen" class="screen">
+    <div class="title-sea" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="wave wave-a"></div>
+      <div class="wave wave-b"></div>
+      <div class="wave wave-c"></div>
+      <div class="lanterns" id="title-lanterns"></div>
+    </div>
+    <div class="title-card">
+      <p class="title-eyebrow">✦ &nbsp;☾&nbsp; ❖</p>
+      <h1>Tidebound<br><span>Duels</span></h1>
+      <p class="title-sub">A card game of three courts. The throne drowned a hundred
+        years ago; tonight the Ember, Tide and Thorn courts duel for it
+        across three lantern-lit lanes — and the Drowned Queen is
+        already seated.</p>
+      <div class="title-fan" id="title-fan" aria-hidden="true"></div>
+      <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+        <button class="diff" data-diff="story" role="radio" aria-checked="false">
+          <strong>Story</strong><small>Queen at 20 life, gentle hand</small>
+        </button>
+        <button class="diff selected" data-diff="duel" role="radio" aria-checked="true">
+          <strong>Duel</strong><small>The intended contest, 24 life</small>
+        </button>
+        <button class="diff" data-diff="abyss" role="radio" aria-checked="false">
+          <strong>Abyss</strong><small>Queen at 30 life, ruthless</small>
+        </button>
+      </div>
+      <button id="start-btn" class="big-btn">Begin the duel</button>
+      <button id="how-btn" class="ghost-btn">How to play</button>
+      <p class="title-record" id="title-record"></p>
+    </div>
+  </section>
+
+  <!-- ======================= HOW TO PLAY ======================= -->
+  <section id="how-screen" class="screen hidden">
+    <div class="how-card">
+      <h2>How the duel works</h2>
+      <ol>
+        <li><strong>Three lanes, three courts.</strong> Ember ✦, Tide ☾ and
+          Thorn ❖. Creatures fight inside their lane; a lane with no
+          enemy guard is an open road to the opposing hero.</li>
+        <li><strong>Lantern-light is your mana.</strong> It refills and grows
+          by one each of your turns, up to ten. A card's cost sits in
+          its top-left lantern.</li>
+        <li><strong>Play, then strike.</strong> Click a card in hand, then a
+          glowing lane. Click a ready creature (gold ring), then an
+          enemy in its lane — or the enemy hero. Guards must be
+          answered first. Most creatures wait a turn; <em>Rush</em> does not.</li>
+        <li><strong>Hold the lanes.</strong> At the end of your turn, every
+          lane where your attack total beats the Queen's earns a
+          Dominion point. Dominion breaks ties and feeds your legend.</li>
+        <li><strong>Win</strong> by reducing the Drowned Queen to 0 life
+          before she does the same to you. An empty deck bites:
+          fatigue damage grows each draw.</li>
+      </ol>
+      <p class="how-keys">Keys: <kbd>1</kbd>–<kbd>7</kbd> pick a card ·
+        <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> choose a lane ·
+        <kbd>Space</kbd> end turn · <kbd>Esc</kbd> deselect · <kbd>M</kbd> mute</p>
+      <button id="how-back" class="big-btn">Back</button>
+    </div>
+  </section>
+
+  <!-- ======================= TABLE ======================= -->
+  <section id="table-screen" class="screen hidden">
+    <header id="hud-top">
+      <div class="hero-plate enemy" id="enemy-plate">
+        <div class="hero-portrait queen-portrait" aria-hidden="true">♛</div>
+        <div class="hero-meta">
+          <div class="hero-name">The Drowned Queen</div>
+          <div class="hero-sub" id="enemy-sub">Tide Court sovereign</div>
+        </div>
+        <div class="hero-life" id="enemy-life">24</div>
+        <div class="hero-piles">
+          <span title="Cards in her deck">Deck <b id="enemy-deck">25</b></span>
+          <span title="Cards in her hand">Hand <b id="enemy-hand-count">5</b></span>
+        </div>
+      </div>
+      <div id="turn-banner">
+        <div id="turn-label">Your turn</div>
+        <div id="dominion-label" title="Dominion: lanes you hold at end of turn">Dominion 0 — 0</div>
+      </div>
+      <div class="hud-buttons">
+        <button id="mute-btn" class="icon-btn" title="Mute (M)">♪</button>
+        <button id="restart-btn" class="icon-btn" title="Restart duel">↺</button>
+        <button id="quit-btn" class="icon-btn" title="Back to title">⌂</button>
+      </div>
+    </header>
+
+    <div id="enemy-hand" aria-label="Opponent hand (face down)"></div>
+
+    <main id="lanes" aria-label="The three courts"></main>
+
+    <div id="message-bar" role="status"></div>
+
+    <footer id="hud-bottom">
+      <div class="hero-plate player" id="player-plate">
+        <div class="hero-portrait warden-portrait" aria-hidden="true">✦</div>
+        <div class="hero-meta">
+          <div class="hero-name">Warden of the Ember Court</div>
+          <div class="hero-sub" id="player-sub">That is you. Hold the lanes.</div>
+        </div>
+        <div class="hero-life" id="player-life">24</div>
+        <div class="hero-piles">
+          <span title="Cards in your deck">Deck <b id="player-deck">25</b></span>
+          <span title="Cards in your discard">Fallen <b id="player-discard">0</b></span>
+        </div>
+      </div>
+      <div id="light-box" title="Lantern-light: spent to play cards, refills each turn">
+        <div id="light-pips"></div>
+        <div id="light-label">3 / 3 light</div>
+      </div>
+      <div id="hand" aria-label="Your hand"></div>
+      <div id="turn-actions">
+        <button id="redraw-btn" class="ghost-btn small hidden">Redraw hand</button>
+        <button id="end-turn-btn" class="big-btn">End turn</button>
+      </div>
+    </footer>
+
+    <aside id="log" aria-label="Duel log"></aside>
+    <div id="fx-layer" aria-hidden="true"></div>
+  </section>
+
+  <!-- ======================= END ======================= -->
+  <section id="end-screen" class="screen hidden">
+    <div class="end-card">
+      <p class="title-eyebrow" id="end-eyebrow">✦ ☾ ❖</p>
+      <h2 id="end-title">Victory</h2>
+      <p id="end-text"></p>
+      <div class="end-stats" id="end-stats"></div>
+      <button id="again-btn" class="big-btn">Duel again</button>
+      <button id="end-title-btn" class="ghost-btn">Back to title</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
